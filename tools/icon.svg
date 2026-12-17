@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#276E75"/>
+  <rect x="96" y="96" width="832" height="832" rx="150" fill="#2E7A82"/>
+  <!-- Schild -->
+  <path d="M512 232 L740 318 L740 540 C740 690 640 780 512 824 C384 780 284 690 284 540 L284 318 Z"
+        fill="#EEF2F1"/>
+  <path d="M512 232 L740 318 L740 540 C740 690 640 780 512 824 C384 780 284 690 284 540 L284 318 Z"
+        fill="none" stroke="#1F5B62" stroke-width="10" opacity="0.25"/>
+  <!-- Schlüsselloch -->
+  <circle cx="512" cy="500" r="70" fill="#276E75"/>
+  <path d="M484 548 L540 548 L556 660 L468 660 Z" fill="#276E75"/>
+</svg>

@@ -128,6 +128,22 @@ Eigenständiger Encoder im ersten `<script>` (`qrEncode`, Reed-Solomon in GF(256
 ECC-Level M, Versionen 1–6, gegen etablierte Bibliothek verifiziert). `drawQR` rendert auf Canvas.
 QR bleibt **weiß** (Scanbarkeit).
 
+### PWA (installierbar auf iPhone/iPad & Android)
+- Zusätzliche, **additive** Dateien neben der Single-File-App: `manifest.webmanifest`, `sw.js`,
+  `icons/` (192/512/512-maskable/180 PNG). `index.html` bindet Manifest + Apple-Meta ein und
+  registriert `sw.js` **nur** unter `http(s)` (`location.protocol.startsWith('http')`) – unter
+  `file://` bleibt die App als eine Datei voll funktionsfähig, nur ohne Offline-Cache.
+- `sw.js` cached ausschließlich die **eigene App-Shell** (cache-first, Version `notfallordner-v1`);
+  keine externen Requests, Nutzdaten (verschlüsselt in IndexedDB) werden nie gecached → ZK bleibt.
+- Installation iPhone: in Safari öffnen → Teilen → „Zum Home-Bildschirm". Service-Worker brauchen
+  https/localhost; zum Testen `npm run serve`.
+- `safe-area-inset`-Padding in `.wrap` hält den Inhalt aus Notch/Home-Indikator.
+- Nicht brechen: Manifest/SW/Icons sind der einzige erlaubte „Mehr-als-eine-Datei"-Fall; die
+  Kern-App bleibt in `index.html`. Icons werden aus `tools/icon.svg` mit Chromium gerastert
+  (`node tools/build_icons.js`).
+- Test: `npm run test:pwa` (echter Chromium über Playwright: Manifest, SW aktiv, Offline-Start).
+  Nicht Teil von `npm test`, weil es einen Browser startet.
+
 ### Safe-Drehschloss
 SVG im Header (`#safeDial`). Toggelt Sitzungssperre der Dateneingabe: setzt
 `#sections.inert = true/false`, `body.data-locked`, dreht die SVG-Scheibe. Reine UX-Simulation,

@@ -2,8 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NOTFALLORDNER · Familienarchiv</title>
+<!-- PWA: installierbar auf iPhone/iPad („Zum Home-Bildschirm") & Android, offline -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#276E75">
+<meta name="application-name" content="Notfallordner">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Notfallordner">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<script>
+  /* Service-Worker nur im sicheren Kontext (https/localhost) registrieren –
+     unter file:// bleibt die App als Single-File-Datei voll funktionsfähig. */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -68,6 +87,15 @@
   .hud-corner.br{bottom:14px;right:14px;border-left:0;border-top:0}
 
   .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:42px 28px 90px}
+  /* iPhone/iPad als installierte PWA: Inhalt aus Notch & Home-Indikator heraushalten */
+  @supports(padding:max(0px)){
+    .wrap{
+      padding-top:max(42px, env(safe-area-inset-top));
+      padding-left:max(28px, env(safe-area-inset-left));
+      padding-right:max(28px, env(safe-area-inset-right));
+      padding-bottom:max(90px, env(safe-area-inset-bottom));
+    }
+  }
 
   /* ---------- Header ---------- */
   header{

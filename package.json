@@ -10,6 +10,7 @@
     "test:crypto": "node tests/crypto.test.js",
     "test:roles": "node tests/roles.test.js",
     "test:demo": "node tools/build_demo.js && node tests/demo.test.js",
+    "test:pwa": "node tests/pwa.test.js",
     "serve": "python3 -m http.server 8000"
   }
 }

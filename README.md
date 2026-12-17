@@ -4,6 +4,18 @@ Eine eigenständige, **offline** laufende HTML-Anwendung, die Notfallinformation
 bündelt, lokal verschlüsselt und ausdruckbare Rechtsdokumente erzeugt. Alles steckt in einer
 einzigen Datei: `index.html`.
 
+## Als App aufs iPhone / iPad (PWA)
+Die App ist eine **installierbare PWA** – kein App Store, keine native Hülle nötig:
+1. Ordner über HTTPS oder lokal ausliefern (z. B. `npm run serve` → `http://localhost:8000`)
+   oder auf einem kleinen Webspace ablegen. (Service-Worker brauchen https/localhost.)
+2. In **Safari** auf dem iPhone öffnen → Teilen-Symbol → **„Zum Home-Bildschirm"**.
+3. Die App startet dann als Vollbild-App mit eigenem Icon und läuft **vollständig offline**
+   – inkl. Verschlüsselung, IndexedDB, Shamir und Rollen. Daten bleiben nur auf dem Gerät.
+
+Dateien dafür: `manifest.webmanifest`, `sw.js`, `icons/`. Das **Single-File-Prinzip bleibt**:
+`index.html` funktioniert weiterhin auch direkt per Doppelklick (`file://`) – dann ohne
+Service-Worker-Cache, aber mit allen Kernfunktionen.
+
 ## Schnellstart
 1. `index.html` im Browser öffnen (Doppelklick genügt).
 2. Beim ersten Start ein **Master-Passwort** anlegen (Pflicht – Zero-Knowledge, kein Klartext).
